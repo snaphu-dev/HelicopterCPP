@@ -1,17 +1,21 @@
-﻿#include <iostream>
+#include <iostream>
 #include <windows.h>
-#include "engine.h" 
+#include "Parse.h"
+#include "engine.h"
 
 using namespace std;
 
 int main() {
     Parse parser;
+    Helicopter heli;
 
     cout << "Helicopter engine running..." << endl;
-    cout << "Lift: [F] / [V]   Yaw: [Q] / [E]" << endl;
+    cout << "Controls: [WASD] to Move, [F/V] for Lift, [Q/E] for Yaw" << endl;
+    cout << "Hold Lift [F] to start the engine!" << endl;
+
+    float dt = 0.05f;
 
     while (true) {
-
         bool keyF = GetAsyncKeyState('F') & 0x8000;
         bool keyV = GetAsyncKeyState('V') & 0x8000;
         bool keyQ = GetAsyncKeyState('Q') & 0x8000;
@@ -23,9 +27,11 @@ int main() {
 
         parser.UpdateInput(keyF, keyV, keyQ, keyE, keyW, keyA, keyS, keyD);
 
-        parser.PrintStatus();
+        heli.UpdatePhysics(parser.client_input, dt);
 
-        Sleep(50);
+        heli.PrintDiagnostics();
+
+        Sleep((int)(dt * 1000));
     }
 
     return 0;
